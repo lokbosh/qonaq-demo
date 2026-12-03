@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qonaq — онлайн-заселение для посуточных квартир</title>
+<meta name="description" content="Макет сервиса онлайн-заселения для посуточной аренды в Казахстане. Посмотрите и расскажите, что думаете.">
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #ffffff; --ink: #1d2320; --muted: #5d6661;
+    --line: #e3e1da; --accent: #1f5f4a; --accent-ink: #ffffff; --warn: #fff6e0; --warn-line: #ecd9a4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141816; --card: #1c211e; --ink: #ecefed; --muted: #a3aca7; --line: #2d3430; --accent: #4fae8c; --accent-ink: #0d1210; --warn: #2b2618; --warn-line: #5a4c26; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 28px 18px 56px; padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+  .mark { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; font-size: 24px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 18px 0 8px; letter-spacing: -0.01em; }
+  .lead { color: var(--muted); margin: 0 0 18px; }
+  .note { background: var(--warn); border: 1px solid var(--warn-line); border-radius: 12px; padding: 10px 14px; font-size: 15px; margin: 0 0 20px; }
+  .cta { display: block; text-align: center; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600; padding: 15px 18px; border-radius: 14px; margin: 0 0 8px; }
+  .cta:active { transform: scale(0.98); }
+  .hint { font-size: 14px; color: var(--muted); text-align: center; margin: 0 0 28px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 6px; margin: 0 0 14px; }
+  h2 { font-size: 19px; margin: 0 0 10px; }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 12px; padding-left: 22px; }
+  li { margin: 0 0 6px; }
+  .two { display: grid; gap: 14px; margin: 0 0 14px; }
+  .two section { margin: 0; }
+  @media (min-width: 640px) { .two { grid-template-columns: 1fr 1fr; } }
+  .ask { border-color: var(--accent); }
+  footer { color: var(--muted); font-size: 14px; text-align: center; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="mark" aria-hidden="true">Q</div>
+  <h1>Qonaq — онлайн-заселение для посуточных квартир в Казахстане</h1>
+  <p class="lead">Гость сам заполняет данные до заезда, владелец видит всё в одном месте и не переписывается с каждым.</p>
+  <p class="note"><b>Это макет.</b> Данные выдуманные, ничего никуда не отправляется. Не вводите настоящие данные и не фотографируйте настоящие документы.</p>
+
+  <a class="cta" href="prototype.html">Посмотреть прототип</a>
+  <p class="hint">Можно нажимать всё. Внутри выберите «Я гость» или «Я владелец».<br>Там же можно переключить вариант дизайна: «Отель», «Яркий» или «Деловой».</p>
+
+  <section>
+    <h2>Какую проблему решаем</h2>
+    <p>Перед каждым заездом владелец переписывается с гостем, собирает документы в WhatsApp и объясняет, как войти. За иностранного гостя нужно подать уведомление в течение 3 рабочих дней, иначе штраф. Документы гостей лежат в переписке без защиты.</p>
+  </section>
+
+  <div class="two">
+    <section>
+      <h2>Гость</h2>
+      <ol>
+        <li>Получает ссылку в WhatsApp — ничего не устанавливает.</li>
+        <li>Подтверждает телефон кодом из SMS и даёт согласие на обработку данных.</li>
+        <li>Вносит свои данные и фото документа; за иностранных попутчиков — их паспорт.</li>
+        <li>Соглашается с правилами дома.</li>
+        <li>В день заезда видит адрес, как войти и Wi-Fi — даже без интернета.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Владелец</h2>
+      <ul>
+        <li>Квартиры с инструкцией, как войти.</li>
+        <li>Брони и ссылка гостю одной кнопкой в WhatsApp.</li>
+        <li>Видно, кто заполнил данные, а кто нет.</li>
+        <li>Можно работать вместе с менеджером.</li>
+        <li>Если гость сменил номер — доступ переносится на новый.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section>
+    <h2>Как устроено</h2>
+    <ul>
+      <li>Открывается в браузере по ссылке, без установки приложения.</li>
+      <li>Данные гостей шифруются, документы стираются автоматически по сроку.</li>
+      <li>Каждый владелец видит только свои данные — это закреплено на уровне базы.</li>
+      <li>К запуску данные будут храниться на сервере в Казахстане.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Что уже есть и чего пока нет</h2>
+    <p>Основная часть работает в тестовой версии. Пока нет: отправки SMS, сервера в Казахстане, текстов согласий, проверенных юристом, распознавания документа по фото и договора с подписью. Уведомление об иностранце подаёт сам владелец — сервис за него подать не может.</p>
+  </section>
+
+  <section class="ask">
+    <h2>Что хотим узнать от вас</h2>
+    <ol>
+      <li>Как вы сейчас заселяете гостей и сколько времени уходит на одного?</li>
+      <li>Что из этого вам действительно нужно, а что лишнее?</li>
+      <li>Что непонятно или неудобно в макете?</li>
+      <li>Чего не хватает, чтобы вы начали этим пользоваться?</li>
+      <li>Сколько вы готовы платить за такой сервис в месяц и почему?</li>
+      <li>Какой вариант дизайна удобнее: «Отель», «Яркий» или «Деловой»?</li>
+    </ol>
+    <p><b>Ответы присылайте тому, кто дал вам ссылку</b> — можно голосовым.</p>
+  </section>
+
+  <footer>Qonaq · макет, декабрь 2026</footer>
+</main>
+</body>
+</html>
