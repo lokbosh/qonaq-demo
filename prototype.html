@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"></head><body>
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>html{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style></head><body>
 <title>Прототип Qonaq</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1436,6 +1436,23 @@ input[type='date'].input {
 }
 .app[data-v='pro'] .switch:checked::after {
   transform: translateX(18px);
+}
+
+/* Rules with fines (owner) */
+.rule-row + .rule-row {
+  border-top: 1px solid var(--line);
+}
+.fine-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px 12px;
+}
+.fine-row .input {
+  max-width: 160px;
+  height: 44px;
+  text-align: right;
 }
 
 /* Stepper */
@@ -3070,6 +3087,44 @@ const G = {
     hostName: 'Жанна',
     whoStays: 'Кто проживает',
     rulesShow: 'Показать правила',
+    contractTitle: 'Договор найма',
+    contractLead: 'Коротко и простыми словами. Полный текст — по кнопке ниже. Правила дома — приложение к договору.',
+    contractDraft: 'ТЕКСТ-ЧЕРНОВИК, НЕ ПРОВЕРЕН ЮРИСТОМ',
+    kFlat: 'Квартира',
+    total: 'Сумма',
+    sumFor: 'за {n}',
+    depositLbl: 'Залог',
+    depositHint: 'вернут после выезда, если нет ущерба',
+    cxTitle: 'Если планы изменятся',
+    cxNoFee: 'Отменить можно бесплатно в любое время до заезда.',
+    cxFree: 'Бесплатно — до {until}.',
+    cxAfter: 'Позже удерживается {pct} % — {amount}.',
+    cxAlways: 'При отмене удерживается {pct} % — {amount}.',
+    cxHost: 'Если отменит хозяйка — она вернёт всю оплату.',
+    cxPassed: 'Этот срок уже прошёл: сейчас при отмене удерживается {pct} % — {amount}.',
+    rulesAnnex: 'Правила дома · приложение к договору',
+    rule_quiet: 'Тишина с 23:00 до 8:00',
+    rule_smoking: 'Не курить в квартире, на балконе и в подъезде',
+    rule_pets: 'Без животных',
+    rule_night: 'Без посторонних на ночь',
+    rule_party: 'Без вечеринок',
+    fine: 'штраф {amount}',
+    noFine: 'без штрафа',
+    fineOnly: 'Штраф — только за эти нарушения и только в этих суммах.',
+    fullText: 'Полный текст договора',
+    notParty: 'Договор — между вами и хозяйкой. Qonaq только показывает текст и отправляет код, стороной договора он не является.',
+    signByCode: 'Подтвердить кодом',
+    codeIsSign: 'Код из SMS равнозначен вашей подписи в этом договоре',
+    signTitle: 'Подпись кодом',
+    signSent: 'Отправили новый код на {phone}.',
+    signedAt: 'Договор подписан · {at}',
+    signedVia: 'Подписан кодом из SMS',
+    signedToast: 'Договор подписан',
+    downloadPdf: 'Скачать PDF',
+    pdfToast: 'В настоящем приложении скачается PDF с записью о подписании. Прототип ничего не скачивает.',
+    openContract: 'Открыть договор',
+    contractCard: 'Договор найма',
+    kkTranslator: 'Казахский текст готовит переводчик. Пока показаны только названия разделов.',
   },
 
   kk: {
@@ -3267,6 +3322,45 @@ const G = {
     hostName: 'Жанна',
     whoStays: 'Кім тұрады',
     rulesShow: 'Ережелерді көрсету',
+    // [ЧЕРНОВИК ПЕРЕВОДА] договор: строки интерфейса
+    contractTitle: 'Жалдау шарты',
+    contractLead: 'Қысқа әрі қарапайым тілмен. Толық мәтін — төмендегі түйме арқылы. Үй ережелері — шарттың қосымшасы.',
+    contractDraft: 'МӘТІН-ЖОБА, ЗАҢГЕР ТЕКСЕРМЕГЕН',
+    kFlat: 'Пәтер',
+    total: 'Сома',
+    sumFor: '{n} үшін',
+    depositLbl: 'Кепілдік төлем',
+    depositHint: 'залал болмаса, шыққаннан кейін қайтарылады',
+    cxTitle: 'Жоспар өзгерсе',
+    cxNoFee: 'Кіргенге дейін кез келген уақытта тегін бас тартуға болады.',
+    cxFree: '{until} дейін — тегін.',
+    cxAfter: 'Кейін {pct} % ұсталады — {amount}.',
+    cxAlways: 'Бас тартқанда {pct} % ұсталады — {amount}.',
+    cxHost: 'Үй иесі бас тартса — бүкіл төлемді қайтарады.',
+    cxPassed: 'Бұл мерзім өтіп кетті: қазір бас тартқанда {pct} % ұсталады — {amount}.',
+    rulesAnnex: 'Үй ережелері · шарттың қосымшасы',
+    rule_quiet: '23:00-ден 8:00-ге дейін тыныштық',
+    rule_smoking: 'Пәтерде, балконда және подъезде темекі шекпеу',
+    rule_pets: 'Жануарларсыз',
+    rule_night: 'Бөгде адамдарды түнге қалдырмау',
+    rule_party: 'Кешсіз',
+    fine: 'айыппұл {amount}',
+    noFine: 'айыппұлсыз',
+    fineOnly: 'Айыппұл — тек осы бұзушылықтар үшін және тек осы сомада.',
+    fullText: 'Шарттың толық мәтіні',
+    notParty: 'Шарт — сіз бен үй иесі арасында. Qonaq тек мәтінді көрсетіп, код жібереді, шарттың тарабы емес.',
+    signByCode: 'Кодпен растау',
+    codeIsSign: 'SMS коды осы шарттағы қолыңызбен тең',
+    signTitle: 'Кодпен қол қою',
+    signSent: '{phone} нөміріне жаңа код жібердік.',
+    signedAt: 'Шартқа қол қойылды · {at}',
+    signedVia: 'SMS кодымен қол қойылды',
+    signedToast: 'Шартқа қол қойылды',
+    downloadPdf: 'PDF жүктеу',
+    pdfToast: 'Нағыз қолданбада қол қойылғаны туралы жазбасы бар PDF жүктеледі. Прототип ештеңе жүктемейді.',
+    openContract: 'Шартты ашу',
+    contractCard: 'Жалдау шарты',
+    kkTranslator: 'Қазақша мәтінді аудармашы дайындап жатыр. Әзірге тек бөлім атаулары көрсетілген.',
   },
 
   en: {
@@ -3464,6 +3558,44 @@ const G = {
     hostName: 'Zhanna',
     whoStays: 'Who is staying',
     rulesShow: 'Show the rules',
+    contractTitle: 'Rental agreement',
+    contractLead: 'Short and in plain words. The full text is behind the button below. House rules are an annex to the agreement.',
+    contractDraft: 'DRAFT TEXT, NOT REVIEWED BY A LAWYER',
+    kFlat: 'Flat',
+    total: 'Total',
+    sumFor: 'for {n}',
+    depositLbl: 'Deposit',
+    depositHint: 'returned after check-out if there is no damage',
+    cxTitle: 'If your plans change',
+    cxNoFee: 'You can cancel free of charge at any time before check-in.',
+    cxFree: 'Free until {until}.',
+    cxAfter: 'After that, {pct} % is kept — {amount}.',
+    cxAlways: 'If you cancel, {pct} % is kept — {amount}.',
+    cxHost: 'If the host cancels, she returns the full payment.',
+    cxPassed: 'That date has passed: if you cancel now, {pct} % is kept — {amount}.',
+    rulesAnnex: 'House rules · annex to the agreement',
+    rule_quiet: 'Quiet hours 23:00 to 8:00',
+    rule_smoking: 'No smoking in the flat, on the balcony or in the stairwell',
+    rule_pets: 'No pets',
+    rule_night: 'No overnight visitors',
+    rule_party: 'No parties',
+    fine: 'fine {amount}',
+    noFine: 'no fine',
+    fineOnly: 'A fine applies only to these breaches and only in these amounts.',
+    fullText: 'Full text of the agreement',
+    notParty: 'The agreement is between you and the host. Qonaq only shows the text and sends the code; it is not a party to the agreement.',
+    signByCode: 'Confirm with a code',
+    codeIsSign: 'The SMS code counts as your signature on this agreement',
+    signTitle: 'Sign with a code',
+    signSent: 'We sent a new code to {phone}.',
+    signedAt: 'Agreement signed · {at}',
+    signedVia: 'Signed with an SMS code',
+    signedToast: 'Agreement signed',
+    downloadPdf: 'Download PDF',
+    pdfToast: 'In the real app a PDF with the signing record downloads here. The prototype downloads nothing.',
+    openContract: 'Open the agreement',
+    contractCard: 'Rental agreement',
+    kkTranslator: 'A translator is preparing the Kazakh text. Only section titles are shown for now.',
   },
 };
 
@@ -3655,6 +3787,36 @@ const CITY_L = {
 };
 const LANG_NAME = { ru: 'Русский', kk: 'Қазақша', en: 'English' };
 
+const RULE_KEYS = ['quiet', 'smoking', 'pets', 'night', 'party'];
+const RULE_RU = {
+  quiet: 'Тишина с 23:00 до 8:00',
+  smoking: 'Не курить',
+  pets: 'Без животных',
+  night: 'Без посторонних на ночь',
+  party: 'Без вечеринок',
+};
+// fines — в тенге (целые), внутри храним тиыны, как деньги в проекте.
+function makeTerms(pct, freeHours, deposit, fines, landlord) {
+  const rules = {};
+  RULE_KEYS.forEach((k, i) => (rules[k] = { on: fines[i] > 0 || k !== 'pets', fine: fines[i] * 100 }));
+  return { cancelPct: pct, freeOn: freeHours > 0, freeHours: freeHours || 24, deposit, rules, landlord: { ...landlord } };
+}
+const pad2 = (n) => String(n).padStart(2, '0');
+const fmtStamp = (d) => `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}, ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+function freeDeadline(b) {
+  const u = unitById(b.unit);
+  const [h, m] = u.in.split(':').map(Number);
+  const d = parseISO(b.in);
+  d.setHours(h, m, 0, 0);
+  return new Date(d.getTime() - b.terms.freeHours * 3600000);
+}
+function freeUntil(b, lang = 'ru') {
+  const dl = freeDeadline(b);
+  return `${fmtDate(iso(dl), lang)}, ${pad2(dl.getHours())}:${pad2(dl.getMinutes())}`;
+}
+const freePassed = (b) => b.terms.cancelPct > 0 && b.terms.freeOn && freeDeadline(b) < new Date();
+const cancelFee = (b) => Math.round((bookingTotal(b) * b.terms.cancelPct) / 100);
+
 function freshOwner() {
   const units = [
     {
@@ -3719,8 +3881,16 @@ function freshOwner() {
       contactPhone: '+7 700 000 00 12',
     },
   ];
+  // Условия договора задаёт владелец в квартире; при создании брони они копируются в бронь.
+  const ZH = { kind: 'Физлицо', name: 'Жанна Примерова', id: '850101400000' };
+  units[0].terms = makeTerms(20, 48, 0, [10000, 20000, 15000, 15000, 50000], ZH);
+  units[1].terms = makeTerms(10, 72, 2000000, [10000, 20000, 0, 15000, 50000], ZH);
+  units[2].terms = makeTerms(30, 0, 3000000, [15000, 30000, 20000, 20000, 100000], { kind: 'ТОО', name: 'ТОО «Пример Апарт»', id: '200140000001' });
+  units[3].terms = makeTerms(20, 48, 2000000, [10000, 20000, 15000, 15000, 50000], ZH);
   const P = (name, o = {}) => ({ name, role: 'companion', foreign: false, country: 'KZ', consent: 'own_code', doc: 'optional', ...o });
   const B = (id, unit, guest, phone, lang, foreigner, a, b, adults, children, progress, people = [], extra = {}) => ({
+    terms: structuredClone(units.find((u) => u.id === unit).terms),
+    contract: progress >= 5 ? { signed: true, at: new Date(new Date(parseISO(D(a - 2))).setHours(19, 12)) } : { signed: false, at: null },
     id,
     unit,
     guest,
@@ -4272,7 +4442,7 @@ const skeleton = (n = 3) =>
   `<div class="sk sk-line" style="width:40%"></div><div class="sk sk-line" style="width:70%;height:28px"></div>` +
   Array.from({ length: n }, () => '<div class="sk sk-card"></div>').join('');
 
-const GSTEPS = ['consent', 'about', 'party', 'docs', 'selfie', 'rules'];
+const GSTEPS = ['consent', 'about', 'party', 'docs', 'selfie', 'contract'];
 function progress(step) {
   const i = GSTEPS.indexOf(step);
   return `<div class="progress" role="img" aria-label="${esc(t('stepOf', { c: i + 1, t: GSTEPS.length }))}">${GSTEPS.map(
@@ -4676,35 +4846,200 @@ SCREENS['g-selfie'] = {
   valid: () => !!S.g.selfie && S.g.selfieConsent,
 };
 
-SCREENS['g-rules'] = {
+// Договор найма: выжимка простыми словами, полный текст в листе, подпись кодом из SMS.
+// Шаблон — docs/legal/drafts/lease-contract-template.md (ветка docs/lease-contract).
+function cancelText(b, lang = S.lang) {
+  const T = b.terms;
+  const L = (k, v) => fill(G[lang][k] ?? G.ru[k], v);
+  const fee = fmtMoney(cancelFee(b));
+  if (!T.cancelPct) return L('cxNoFee');
+  const after = T.freeOn ? `${L('cxFree', { until: freeUntil(b, lang) })} ${L('cxAfter', { pct: T.cancelPct, amount: fee })}` : L('cxAlways', { pct: T.cancelPct, amount: fee });
+  return after;
+}
+function rulesList(b, lang = S.lang) {
+  const L = (k, v) => fill(G[lang][k] ?? G.ru[k], v);
+  return RULE_KEYS.filter((k) => b.terms.rules[k].on)
+    .map((k) => {
+      const f = b.terms.rules[k].fine;
+      return `<div class="row"><span class="grow"><b style="white-space:normal">${esc(L('rule_' + k))}</b></span><span class="num small ${f ? '' : 'muted'}" style="white-space:nowrap;font-weight:600">${esc(
+        f ? L('fine', { amount: fmtMoney(f) }) : L('noFine'),
+      )}</span></div>`;
+    })
+    .join('');
+}
+const signedLine = (b, lang = S.lang) => fill(G[lang].signedAt ?? G.ru.signedAt, { at: fmtStamp(b.contract.at) });
+SCREENS['g-contract'] = {
   render: () => {
     const g = S.g;
-    const people = guestPeople();
-    const req = people.filter(docRequired);
-    const saved = people.filter((p) => g.docs[p.id] && g.docs[p.id].saved).length;
+    const b = GB();
+    const u = GU();
+    const T = b.terms;
+    const n = bookingNights(b);
     const guestsTxt = `${g.adults} ${plural(S.lang, g.adults, ta('adultsF'))}${g.children ? `, ${g.children} ${plural(S.lang, g.children, ta('childrenF'))}` : ''}`;
-    const forTxt = people.filter((p) => p.foreign).length;
-    return `${gBar({ step: 'rules' })}
+    const signed = b.contract.signed;
+    return `${gBar({ step: 'contract' })}
     <div class="scroll"><div class="wrap-narrow">
-      <div class="head-block"><span class="kicker">${esc(stepKicker('rules'))}</span><h1 class="title">${esc(t('rulesTitle'))}</h1></div>
-      <div class="card list-steps">
-        ${['rule1', 'rule2', 'rule3', 'rule4']
-          .map((k, i) => `<div class="st"><span class="ic-blob ${['', 'c2', 'c3', 'c4'][i]}">${icon(['ban', 'clock', 'users', 'smile'][i])}</span><span>${esc(t(k))}</span></div>`)
-          .join('')}
-      </div>
-      ${check('data-bind="g.rules"', esc(t('rulesAgree')), g.rules)}
-      <h2 class="h2">${esc(t('summaryTitle'))}</h2>
+      <div class="head-block"><span class="kicker">${esc(stepKicker('contract'))}</span><h1 class="title">${esc(t('contractTitle'))}</h1>
+        <div class="tags"><span class="tag-draft">${esc(t('contractDraft'))}</span></div>
+        <p class="lead">${esc(t('contractLead'))}</p></div>
+      ${
+        signed
+          ? `<div class="note ok">${icon('check')}<div class="nb"><b>${esc(signedLine(b))}</b><p>${esc(t('signedVia'))}</p>
+          <div><button class="btn btn-secondary sm inline" data-act="contract-pdf">${icon('doc')}${esc(t('downloadPdf'))}</button></div></div></div>`
+          : ''
+      }
       <div class="card"><dl class="kv">
-        <div><dt>${esc(t('sumGuests'))}</dt><dd>${esc(guestsTxt)}${forTxt ? `<br><span class="small muted">${esc(t('sumForeigners', { n: forTxt }))}</span>` : ''}</dd></div>
-        <div><dt>${esc(t('sumDocs'))}</dt><dd>${esc(t('of', { a: saved, b: Math.max(req.length, saved) }))}</dd></div>
-        <div><dt>${esc(t('sumSelfie'))}</dt><dd>${esc(g.selfie ? t('yes') : t('no'))}</dd></div>
-        <div><dt>${esc(t('checkIn'))}</dt><dd>${esc(fmtDate(GB().in, S.lang))}</dd></div>
+        <div style="grid-column:1/-1"><dt>${esc(t('kFlat'))}</dt><dd>${esc(u.name)}<br><span class="small muted" style="font-weight:500">${esc(cityL(u.city))}, ${esc(u.address)}</span></dd></div>
+        <div><dt>${esc(t('checkIn'))}</dt><dd>${esc(fmtDate(b.in, S.lang))}<br><span class="small muted" style="font-weight:500">${esc(t('from', { t: u.in }))}</span></dd></div>
+        <div><dt>${esc(t('checkOut'))}</dt><dd>${esc(fmtDate(b.out, S.lang))}<br><span class="small muted" style="font-weight:500">${esc(t('until', { t: u.out }))}</span></dd></div>
+        <div><dt>${esc(t('sumGuests'))}</dt><dd>${esc(guestsTxt)}</dd></div>
+        <div><dt>${esc(t('total'))}</dt><dd class="num">${fmtMoney(bookingTotal(b))}<br><span class="small muted" style="font-weight:500;font-family:var(--font-body)">${esc(t('sumFor', { n: `${n} ${plural(S.lang, n, ta('nightsF'))}` }))}</span></dd></div>
+        ${T.deposit ? `<div style="grid-column:1/-1"><dt>${esc(t('depositLbl'))}</dt><dd><span class="num">${fmtMoney(T.deposit)}</span> <span class="small muted" style="font-weight:500">· ${esc(t('depositHint'))}</span></dd></div>` : ''}
       </dl></div>
+      <h2 class="h2">${esc(t('cxTitle'))}</h2>
+      <div class="card"><p style="margin:0;font-weight:600;line-height:1.5">${esc(cancelText(b))}</p>${
+        freePassed(b) ? `<p class="small" style="color:var(--warn);font-weight:600">${esc(t('cxPassed', { pct: T.cancelPct, amount: fmtMoney(cancelFee(b)) }))}</p>` : ''
+      }<p class="small muted">${esc(t('cxHost'))}</p></div>
+      <h2 class="h2">${esc(t('rulesAnnex'))}</h2>
+      <div class="card tight">${rulesList(b)}</div>
+      <p class="small muted">${esc(t('fineOnly'))}</p>
+      <button class="btn btn-secondary" data-act="contract-full">${icon('doc')}${esc(t('fullText'))}</button>
+      <p class="small muted">${esc(t('notParty'))}</p>
     </div></div>
-    ${dock(`<button class="btn btn-primary" data-primary data-act="finish">${esc(t('finish'))}</button>`)}`;
+    ${dock(
+      signed
+        ? `<button class="btn btn-primary" data-act="finish">${esc(t('finish'))}</button>`
+        : `<button class="btn btn-primary" data-act="contract-sign">${icon('lock')}${esc(t('signByCode'))}</button><p class="hint">${esc(t('codeIsSign'))}</p>`,
+    )}`;
   },
-  valid: () => S.g.rules,
 };
+
+function sheetContract(b, guestName) {
+  let lang = S.role === 'guest' && S.lang === 'kk' ? 'kk' : 'ru';
+  const u = unitById(b.unit);
+  const T = b.terms;
+  const n = bookingNights(b);
+  const body = () => {
+    const seg = `<div class="seg" role="group">${[
+      ['kk', 'Қазақша'],
+      ['ru', 'Русский'],
+    ]
+      .map(([k, l]) => `<button data-act="ct-lang" data-v="${k}" aria-pressed="${lang === k}">${l}</button>`)
+      .join('')}</div>`;
+    const note = `<p class="small muted" style="margin:0">${esc(S.role === 'guest' ? t('kkTranslator') : 'Казахский текст готовит переводчик. Пока показаны только названия разделов.')}</p>`;
+    if (lang === 'kk') {
+      return `${seg}<span class="tag-draft">[ЧЕРНОВИК ПЕРЕВОДА]</span>${note}
+      <div class="legal"><p><b>Тәулік бойы тұрғын үйді жалдау ШАРТЫ № Q-${esc(b.id.slice(1))}</b></p>${KK_SECTIONS.map((s) => `<p>${esc(s)}</p>`).join('')}</div>`;
+    }
+    const ph = (s) => `<span class="ph">${esc(s)}</span>`;
+    const L = T.landlord;
+    const sections = [
+      ['1. Стороны', `Наймодатель: ${esc(L.kind === 'ТОО' ? L.name : `${L.kind.toLowerCase()} ${L.name}`)}, ${L.kind === 'ТОО' ? 'БИН' : 'ИИН'} ${esc(L.id)}. Наниматель: ${esc(guestName)}, номер, подтверждённый кодом: ${esc(maskPhone(b.phone))}. Сервис Qonaq (ТОО ${ph('«[…]»')}) — не сторона договора: он показывает текст, отправляет код и хранит запись о заключении, но не сдаёт жильё и не принимает плату.`],
+      ['2. Предмет договора', `Наймодатель предоставляет нанимателю за плату во временное пользование для проживания жилище по адресу: ${esc(u.city)}, ${esc(u.address)} («${esc(u.name.replace(/[«»]/g, ''))}»).`],
+      ['3. Срок найма', `Заезд: ${esc(fmtDate(b.in))}, с ${esc(u.in)}. Выезд: ${esc(fmtDate(b.out))}, до ${esc(u.out)}. Ночей: ${n}. Дата выезда ночью не считается.`],
+      ['4. Кто проживает', `Взрослых — ${b.id === 'b4' ? S.g.adults : b.adults}, детей — ${b.id === 'b4' ? S.g.children : b.children}. Попутчики — граждане РК указываются только числом; иностранные граждане сами вносят свои данные и дают согласие на странице онлайн-чекина.`],
+      ['5. Плата', `<b>${fmtMoney(bookingTotal(b))}</b> за весь срок. Плата вносится наймодателю напрямую; Qonaq деньги за проживание не принимает и не передаёт.`],
+      ...(T.deposit
+        ? [['6. Обеспечительная плата', `<b>${fmtMoney(T.deposit)}</b>. Возвращается не позднее ${ph('[N]')} дней после выезда, за вычетом только подтверждённого ущерба. Документ, удостоверяющий личность, в залог не передаётся.`]]
+        : []),
+      ['7. Отмена брони', `${esc(cancelText(b, 'ru'))} Если наймодатель отменяет бронь или не предоставляет жилище, он возвращает всю полученную плату. Условия действуют с момента заключения договора.`],
+      ['8. Доступ в жилище', 'Инструкция и код входа показываются на странице проживания после онлайн-чекина. <b>В текст договора они не входят.</b> Перенос доступа на другой номер — только после того, как наймодатель убедится, что обращается сам наниматель.'],
+      ['9–11. Обязанности и ущерб', 'Наймодатель предоставляет жилище чистым и исправным и не ставит камеры внутри. Наниматель бережно относится к жилищу и возмещает ущерб сверх нормального износа. Ущерб заявляется с фото и расчётом суммы в срок после выезда.'],
+      ['12. Правила дома и неустойка', 'Правила дома — Приложение 1. Неустойка — только за нарушения из Приложения 1 и только в указанных суммах. Суд вправе уменьшить несоразмерную неустойку.'],
+      ['13. Персональные данные', 'Данные обрабатываются по согласиям, данным при онлайн-чекине; договор их не заменяет. Уведомление о прибытии иностранца подаёт наймодатель.'],
+      ['14. Окончание договора', `Наниматель освобождает жилище до ${esc(u.out)} ${esc(fmtDate(b.out))}. Принудительно выселить можно только по решению суда.`],
+      ['15. Как заключён договор', `Наниматель подтверждает договор одноразовым кодом из SMS на номер ${esc(maskPhone(b.phone))}; стороны признают это равнозначным собственноручной подписи (Цифровой кодекс РК, ст. 47 п. 3). Запись о заключении: полный текст, отпечаток SHA-256, время отправки и ввода кода, IP-адрес. ${b.contract.signed ? `Код введён: ${esc(fmtStamp(b.contract.at))}.` : ''}`],
+      ['16–17. Язык, право и споры', 'Договор составлен на казахском и русском языках. Применяется право Республики Казахстан; сначала претензия другой стороне, затем суд.'],
+    ];
+    const annex = RULE_KEYS.filter((k) => T.rules[k].on)
+      .map((k) => `${esc(RULE_RU[k])} — ${T.rules[k].fine ? `неустойка ${fmtMoney(T.rules[k].fine)}` : 'без неустойки'}`)
+      .join('<br>');
+    return `${seg}<span class="tag-draft">ТЕКСТ-ЧЕРНОВИК · НЕ ПРОВЕРЕН ЮРИСТОМ</span>
+      <div class="legal"><p><b>ДОГОВОР посуточного найма жилища № Q-${esc(b.id.slice(1))}</b><br>г. ${esc(u.city)}</p>
+      ${sections.map(([h, p]) => `<p><b>${h}.</b> ${p}</p>`).join('')}
+      <p><b>Приложение 1. Правила дома.</b><br>${annex}</p></div>`;
+  };
+  const sh = openSheet({ title: S.role === 'guest' ? t('fullText') : 'Договор найма', body: body() });
+  sh.data.setLang = (l) => {
+    lang = l;
+    sh.sheet.querySelector('.sheet-body').innerHTML = body();
+  };
+}
+// [ЧЕРНОВИК ПЕРЕВОДА] названия разделов; полный казахский текст готовит переводчик.
+const KK_SECTIONS = [
+  '1. Тараптар',
+  '2. Шарттың мәні',
+  '3. Жалдау мерзімі',
+  '4. Кім тұрады',
+  '5. Төлем',
+  '6. Кепілдік төлем',
+  '7. Броньнан бас тарту',
+  '8. Тұрғын үйге кіру',
+  '9–11. Міндеттер және залал',
+  '12. Үй ережелері және тұрақсыздық айыбы',
+  '13. Дербес деректер',
+  '14. Шарттың аяқталуы',
+  '15. Шарт қалай жасалды',
+  '16–17. Тіл, құқық және даулар',
+  '1-қосымша. Үй ережелері',
+];
+
+function sheetSign(b) {
+  const sh = openSheet({
+    title: t('signTitle'),
+    body: `<p style="margin:0;line-height:1.5">${esc(t('signSent', { phone: maskPhone(b.phone) }))}</p>
+      <div class="otp" id="sign-otp"><input id="sign-input" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" aria-label="${esc(t('codeTitle'))}">${'<div class="cell" aria-hidden="true"></div>'.repeat(6)}</div>
+      <p class="small muted" id="sign-status" role="status" style="margin:0">${esc(t('codeDemo'))}</p>
+      <p class="small" style="margin:0;font-weight:600">${esc(t('codeIsSign'))}</p>`,
+  });
+  const box = sh.sheet.querySelector('#sign-otp');
+  const inp = sh.sheet.querySelector('#sign-input');
+  const status = sh.sheet.querySelector('#sign-status');
+  const cells = $$('.cell', box);
+  let done = false;
+  const paint = () => {
+    const v = inp.value;
+    cells.forEach((c, i) => {
+      const ch = v[i] || '';
+      if (c.textContent !== ch) {
+        c.textContent = ch;
+        c.classList.toggle('fill', !!ch);
+      }
+      c.classList.toggle('cur', i === Math.min(v.length, 5) && v.length < 6);
+    });
+  };
+  inp.addEventListener('focus', () => box.classList.add('focus'));
+  inp.addEventListener('blur', () => box.classList.remove('focus'));
+  inp.addEventListener('input', async () => {
+    inp.value = inp.value.replace(/\D/g, '').slice(0, 6);
+    paint();
+    if (inp.value.length < 6 || done) return;
+    done = true;
+    inp.blur();
+    box.classList.add('busy');
+    status.textContent = t('checking');
+    await sleep(750);
+    box.classList.remove('busy');
+    if (S.offline) {
+      done = false;
+      status.textContent = t('noConnection');
+      haptic('error');
+      shake(box);
+      inp.value = '';
+      paint();
+      return;
+    }
+    box.classList.add('ok');
+    b.contract = { signed: true, at: new Date() };
+    haptic('success');
+    await sleep(350);
+    await closeSheet(sh);
+    refresh();
+    toast(t('signedToast'));
+  });
+  paint();
+  if (matchMedia('(pointer:fine)').matches) setTimeout(() => inp.focus({ preventScroll: true }), 320);
+}
 
 SCREENS['g-stay'] = {
   render: () => {
@@ -4729,8 +5064,15 @@ SCREENS['g-stay'] = {
       <div class="card"><span class="h2" style="margin:0">${esc(t('hostTitle'))}</span>
         <div style="display:flex;gap:12px;align-items:center"><span class="avatar">Ж</span><span style="display:grid"><b>${esc(t('hostName'))}</b><span class="num small muted">${esc(u.contactPhone)}</span></span></div>
         <div class="btn-row"><button class="btn btn-primary sm" data-act="call-host">${icon('phone')}${esc(t('call'))}</button><button class="btn btn-secondary sm" data-act="wa-host">${icon('chat')}${esc(t('whatsapp'))}</button></div></div>
+      ${
+        b.contract.signed
+          ? `<div class="card"><span class="h2" style="margin:0">${esc(t('contractCard'))}</span>
+        <p style="margin:0;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill ok">${esc(t('signedVia'))}</span>${esc(fmtStamp(b.contract.at))}</p>
+        <div class="btn-row"><button class="btn btn-secondary sm" data-act="contract-full">${icon('doc')}${esc(t('openContract'))}</button><button class="btn btn-secondary sm" data-act="contract-pdf">${icon('share')}${esc(t('downloadPdf'))}</button></div></div>`
+          : ''
+      }
       <details class="card"><summary style="cursor:pointer;font-weight:650">${esc(t('houseRulesTitle'))}</summary>
-        <ul style="margin:6px 0 0;padding-left:20px;line-height:1.7">${['rule1', 'rule2', 'rule3', 'rule4'].map((k) => `<li>${esc(t(k))}</li>`).join('')}</ul></details>
+        <div class="card tight" style="box-shadow:none;border:1px solid var(--line)">${rulesList(b)}</div></details>
       <div class="card" style="grid-template-columns:auto minmax(0,1fr);align-items:center"><span class="ic-blob c2">${icon('share')}</span>
         <span style="display:grid;gap:2px"><b>${esc(t('installTitle'))}</b><span class="small muted">${esc(t('installText'))}</span></span>
         <button class="btn btn-secondary sm" style="grid-column:1/-1" data-act="install-how">${esc(t('installHow'))}</button></div>
@@ -4974,8 +5316,75 @@ SCREENS['o-units'] = {
 
 function unitDraft(u) {
   return u
-    ? { ...u, priceT: String(Math.round(u.price / 100)) }
-    : { id: null, name: '', city: 'Алматы', address: '', priceT: '', adults: 2, children: 0, in: '14:00', out: '12:00', access: '', rules: '', contactName: 'Жанна', contactPhone: '+7 700 000 00 12' };
+    ? { ...u, priceT: String(Math.round(u.price / 100)), terms: structuredClone(u.terms) }
+    : {
+        id: null,
+        name: '',
+        city: 'Алматы',
+        address: '',
+        priceT: '',
+        adults: 2,
+        children: 0,
+        in: '14:00',
+        out: '12:00',
+        access: '',
+        rules: '',
+        contactName: 'Жанна',
+        contactPhone: '+7 700 000 00 12',
+        terms: makeTerms(20, 48, 0, [10000, 20000, 15000, 15000, 50000], { kind: 'Физлицо', name: 'Жанна Примерова', id: '850101400000' }),
+      };
+}
+function setDeep(obj, path, val) {
+  const parts = path.split('.');
+  let o = obj;
+  for (let i = 0; i < parts.length - 1; i++) o = o[parts[i]];
+  o[parts[parts.length - 1]] = val;
+}
+function termsCard(d) {
+  const T = d.terms;
+  const priceT = Number(String(d.priceT).replace(/\s/g, '')) || 0;
+  const exTotal = priceT * 2 * 100;
+  const exFee = Math.round((exTotal * T.cancelPct) / 100);
+  const money = (path, val, ph) =>
+    `<input class="input num" inputmode="numeric" data-on="term-money" data-f="${path}" value="${val ? Math.round(val / 100) : ''}" placeholder="${ph}" autocomplete="off">`;
+  const rules = RULE_KEYS.map((k) => {
+    const r = T.rules[k];
+    return `<div class="rule-row"><label class="switch-row"><span class="grow"><b>${esc(RULE_RU[k])}</b></span><input type="checkbox" class="switch" data-on="term-check" data-f="rules.${k}.on" ${r.on ? 'checked' : ''}></label>${
+      r.on ? `<label class="fine-row"><span class="small muted">Штраф, ₸</span>${money(`rules.${k}.fine`, r.fine, 'Без штрафа')}</label>` : ''
+    }</div>`;
+  }).join('');
+  const L = T.landlord;
+  return `<h2 class="h2">Условия договора</h2>
+    <div class="note">${icon('doc')}<div class="nb"><p>Эти условия попадут в договор, который гость подтверждает кодом. При создании брони они копируются в бронь: если потом поменять их здесь, уже созданные брони не изменятся.</p><span class="tag-proj">Решение основателя 03.12.2026</span></div></div>
+    <div class="card"><div class="field"><span class="lbl">Удержание при отмене<i>от 0 до 30 %</i></span>
+      <div class="seg" role="group">${[0, 10, 20, 30].map((v) => `<button data-act="term-pct" data-v="${v}" aria-pressed="${T.cancelPct === v}">${v} %</button>`).join('')}</div>
+      <p class="help">${
+        T.cancelPct
+          ? priceT
+            ? `Пример: бронь на 2 ночи по <span class="num">${fmtMoney(priceT * 100)}</span> = <span class="num">${fmtMoney(exTotal)}</span> → удержание <b class="num">${fmtMoney(exFee)}</b>.`
+            : 'Укажите цену за ночь — покажем пример в тенге.'
+          : 'Без удержания: гость может отменить бесплатно в любое время до заезда.'
+      } Больше 30 % закон о защите прав потребителей не позволяет.</p></div></div>
+    <div class="card tight">
+      <label class="switch-row"><span class="grow"><b>Бесплатная отмена</b><span class="small muted">${T.freeOn ? 'До этого срока гость отменяет без удержания.' : 'Выключено: удержание действует сразу после подписания договора.'}</span></span><input type="checkbox" class="switch" data-on="term-check" data-f="freeOn" ${T.freeOn ? 'checked' : ''}></label>
+      ${
+        T.freeOn
+          ? `<div class="stepper-row"><span class="grow"><b>Не позднее чем за</b><span class="small muted">часов до заезда</span></span><div class="stepper"><button data-act="term-hours" data-d="-12" ${T.freeHours <= 12 ? 'disabled' : ''} aria-label="−">${icon('minus')}</button><output data-out="hours">${T.freeHours}</output><button data-act="term-hours" data-d="12" ${T.freeHours >= 168 ? 'disabled' : ''} aria-label="+">${icon('plus')}</button></div></div>`
+          : ''
+      }
+    </div>
+    <div class="card"><label class="field"><span class="lbl">Залог, ₸<i>необязательно</i></span>${money('deposit', T.deposit, 'Без залога')}
+      <p class="help">Возвращается после выезда за вычетом только подтверждённого ущерба. Паспорт в залог брать нельзя.</p></label></div>
+    <h2 class="h2">Правила дома и штрафы</h2>
+    <div class="card tight">${rules}</div>
+    <p class="small muted">Штраф — только конкретная сумма в тенге. Пустое поле — штрафа нет, только возмещение ущерба. Суд вправе уменьшить несоразмерный штраф.</p>
+    <h2 class="h2">Реквизиты наймодателя</h2>
+    <div class="card">
+      <div class="seg" role="group">${['Физлицо', 'ИП', 'ТОО'].map((k) => `<button data-act="term-kind" data-v="${k}" aria-pressed="${L.kind === k}">${k}</button>`).join('')}</div>
+      <label class="field"><span class="lbl">${L.kind === 'ТОО' ? 'Наименование' : 'ФИО'}</span><input class="input" data-on="term-field" data-f="landlord.name" value="${esc(L.name)}" autocomplete="off"></label>
+      <label class="field"><span class="lbl">${L.kind === 'ТОО' ? 'БИН' : 'ИИН'}</span><input class="input num" inputmode="numeric" maxlength="12" data-on="term-field" data-f="landlord.id" value="${esc(L.id)}" autocomplete="off">
+        <p class="help">12 цифр. В прототипе реквизиты выдуманные.</p></label>
+    </div>`;
 }
 SCREENS['o-unit'] = {
   render: (p) => {
@@ -5002,15 +5411,21 @@ SCREENS['o-unit'] = {
         <label class="field"><span class="lbl">Инструкция входа</span><textarea class="textarea" data-on="unit-field" data-f="access" rows="4" placeholder="Подъезд, этаж, дверь, где ключ">${esc(d.access)}</textarea>
           <p class="help">Гость увидит её после чекина. В журнал аудита текст не пишется.</p></label>
         <div class="note warn">${icon('key')}<div class="nb"><p><b>Код двери сюда пока лучше не писать.</b> Инструкция лежит в сохранённой копии на телефоне гостя до суток после выезда. Показывать ли код только онлайн — открытый вопрос.</p></div></div>
-        <label class="field"><span class="lbl">Правила дома</span><textarea class="textarea" style="min-height:90px" data-on="unit-field" data-f="rules" rows="3">${esc(d.rules)}</textarea><p class="help">Курение, животные, тишина, гости.</p></label>
+        <label class="field"><span class="lbl">Дополнительно для гостя<i>без штрафов</i></span><textarea class="textarea" style="min-height:90px" data-on="unit-field" data-f="rules" rows="3">${esc(d.rules)}</textarea><p class="help">Мусор, парковка, Wi-Fi. Штраф за это не взыскать — правила со штрафами ниже.</p></label>
         <div class="grid2">${f('contactName', 'Контакт: имя', 'autocomplete="name"')}${f('contactPhone', 'Контакт: телефон', 'type="tel" inputmode="tel" autocomplete="tel"')}</div>
       </div>
+      ${termsCard(d)}
     </div></div>
     ${dock(`<button class="btn btn-primary" data-primary data-act="unit-save">${d.id ? 'Сохранить' : 'Создать квартиру'}</button>${
       d.id ? `<button class="link-btn" data-act="new-booking" data-unit="${d.id}">Создать бронь в этой квартире</button>` : ''
     }`)}`;
   },
-  valid: (p) => p.d.name.trim().length >= 2 && /^\d+$/.test(String(p.d.priceT).replace(/\s/g, '')) && p.d.address.trim().length > 3,
+  valid: (p) =>
+    p.d.name.trim().length >= 2 &&
+    /^\d+$/.test(String(p.d.priceT).replace(/\s/g, '')) &&
+    p.d.address.trim().length > 3 &&
+    /^\d{12}$/.test(p.d.terms.landlord.id) &&
+    p.d.terms.landlord.name.trim().length >= 3,
 };
 
 function newBookingDraft(unitId) {
@@ -5052,6 +5467,8 @@ SCREENS['o-new'] = {
         <label class="switch-row"><span class="grow"><b>Гость — иностранец</b><span class="small muted">Для иностранцев закон требует уведомить органы о проживании.</span></span><input type="checkbox" class="switch" data-on="nb-check" data-f="foreigner" ${d.foreigner ? 'checked' : ''}></label>
         <label class="switch-row"><span class="grow"><b>Ссылка на онлайн-чекин</b><span class="small muted">Создадим сразу, отправите из WhatsApp.</span></span><input type="checkbox" class="switch" data-on="nb-check" data-f="send" ${d.send ? 'checked' : ''}></label>
       </div>
+      <div class="note ${d.send ? '' : 'warn'}">${icon('doc')}<div class="nb"><p><b>Отправьте ссылку гостю сразу:</b> условия отмены действуют только после того, как гость подтвердит договор.</p>
+        <p class="small">В бронь скопируются условия квартиры: ${esc(termsSummary(u.terms))}. Поменять их можно в настройках квартиры — на уже созданные брони это не повлияет.</p></div></div>
       <label class="field"><span class="lbl">Заметка для себя<i>необязательно</i></span><textarea class="textarea" style="min-height:80px" data-on="nb-field" data-f="notes">${esc(d.notes)}</textarea></label>
     </div></div>
     ${dock(`<button class="btn btn-primary" data-primary data-act="nb-create">Создать бронь</button>`)}`;
@@ -5059,18 +5476,27 @@ SCREENS['o-new'] = {
   valid: (p) => p.d.out > p.d.in && p.d.guest.trim().length >= 2 && (!p.d.send || normPhone(p.d.phone).length === 11),
 };
 
+function termsSummary(T) {
+  const parts = [T.cancelPct ? `удержание ${T.cancelPct} %` : 'без удержания'];
+  if (T.cancelPct && T.freeOn) parts.push(`бесплатная отмена за ${T.freeHours} ч`);
+  parts.push(T.deposit ? `залог ${fmtMoney(T.deposit)}` : 'без залога');
+  return parts.join(', ');
+}
 function timelineSteps(b) {
   const pr = b.progress;
+  const signed = b.contract.signed;
   const steps = [
-    ['Ссылка выдана', b.link ? 'Гость получил личную ссылку' : 'Ссылку ещё не создали'],
-    ['Номер подтверждён', 'Код из SMS на номер брони'],
-    ['Согласие получено', 'Личный текст с именем гостя'],
-    ['Гости и документы', 'Состав, документы иностранцев'],
-    ['Чекин завершён', 'Гость видит инструкцию входа'],
+    ['Ссылка выдана', b.link ? 'Гость получил личную ссылку' : 'Ссылку ещё не создали', pr >= 1],
+    ['Номер подтверждён', 'Код из SMS на номер брони', pr >= 2],
+    ['Согласие получено', 'Личный текст с именем гостя', pr >= 3],
+    ['Гости и документы', 'Состав, документы иностранцев', pr >= 4],
+    ['Договор подписан', signed ? `Кодом из SMS · ${fmtStamp(b.contract.at)}` : 'Гость подтверждает договор кодом', signed],
+    ['Чекин завершён', 'Гость видит инструкцию входа', pr >= 5],
   ];
+  const nowIdx = steps.findIndex((s) => !s[2]);
   return steps
-    .map(([title, sub], i) => {
-      const cls = i < pr ? 'done' : i === pr ? 'now' : '';
+    .map(([title, sub, done], i) => {
+      const cls = done ? 'done' : i === nowIdx ? 'now' : '';
       return `<div class="tl ${cls}"><span class="tdot">${cls === 'done' ? icon('check') : ''}</span><span><b>${title}</b><span>${sub}</span></span></div>`;
     })
     .join('');
@@ -5140,6 +5566,11 @@ SCREENS['o-booking'] = {
             <div><dt>Гости</dt><dd>${b.adults} взр.${b.children ? ` + ${b.children} дет.` : ''}</dd></div>
             <div><dt>Сумма</dt><dd class="num">${fmtMoney(bookingTotal(b))}</dd></div>
             <div><dt>Язык гостя</dt><dd>${LANG_NAME[b.lang]}</dd></div>
+            <div style="grid-column:1/-1"><dt>Договор</dt><dd>${
+              b.contract.signed
+                ? `<span class="pill ok">Подписан</span> <span class="num small">${esc(fmtStamp(b.contract.at))}</span>`
+                : '<span class="pill warn">Не подписан</span>'
+            }</dd></div>
             <div style="grid-column:1/-1"><dt>Телефон</dt><dd class="num">${esc(fmtPhone(b.phone) || '—')}</dd></div>
           </dl></div>
           <h2 class="h2">Чекин</h2>
@@ -5149,6 +5580,16 @@ SCREENS['o-booking'] = {
         </div>
         <div class="col">
           ${linkPanel(b)}
+          <div class="card"><b class="card-title" style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap">Договор найма ${
+            b.contract.signed ? '<span class="pill ok">Подписан</span>' : '<span class="pill warn">Не подписан</span>'
+          }</b>
+            <p class="small" style="margin:0">${esc(cancelText(b, 'ru'))}${b.terms.deposit ? ` Залог: ${fmtMoney(b.terms.deposit)}.` : ''}</p>
+            <p class="small muted" style="margin:0">${
+              b.contract.signed
+                ? `Гость подтвердил кодом из SMS ${esc(fmtStamp(b.contract.at))}.`
+                : 'Пока гость не подтвердит договор, удерживать при отмене нельзя. Условия скопированы из настроек квартиры при создании брони.'
+            }</p>
+            <div class="btn-row"><button class="btn btn-secondary sm" data-act="contract-full" data-id="${b.id}">${icon('doc')}Текст</button><button class="btn btn-secondary sm" data-act="contract-pdf" ${b.contract.signed ? '' : 'disabled'}>${icon('share')}PDF</button></div></div>
           ${b.status === 'active' ? `<button class="btn btn-danger" data-act="cancel-booking" data-id="${b.id}">Отменить бронь</button>` : ''}
         </div>
       </div>
@@ -5750,10 +6191,10 @@ const ACT = {
     haptic('success');
     refresh();
   },
-  'selfie-ok': () => push('g-rules'),
+  'selfie-ok': () => push('g-contract'),
   'selfie-skip': () => {
     S.g.selfie = null;
-    push('g-rules');
+    push('g-contract');
   },
   finish: async (el) => {
     if (!(await busy(el, t('finishing'), 900))) return;
@@ -5763,6 +6204,23 @@ const ACT = {
     await resetTo('g-stay', {}, false);
     await A(ov, [{ opacity: 1 }, { opacity: 0 }], 320, 'ease-out');
     ov.remove();
+  },
+  'contract-sign': async (el) => {
+    if (!(await busy(el, t('signByCode'), 600))) return;
+    refresh();
+    sheetSign(GB());
+  },
+  'contract-full': (el) => {
+    const b = el.dataset.id ? bookingById(el.dataset.id) : GB();
+    sheetContract(b, b.id === 'b4' ? S.g.name : b.guest);
+  },
+  'contract-pdf': () => {
+    haptic('light');
+    toast(S.role === 'owner' ? 'В настоящем приложении скачается PDF с записью о подписании. Прототип ничего не скачивает.' : t('pdfToast'), 'info');
+  },
+  'ct-lang': (el) => {
+    sheets[sheets.length - 1].data.setLang(el.dataset.v);
+    haptic('select');
   },
   'copy-addr': (el) => copyText(el.dataset.text, t('copied'), t('copyFailed')),
   'install-how': () =>
@@ -5808,6 +6266,7 @@ const ACT = {
       rules: d.rules,
       contactName: d.contactName,
       contactPhone: d.contactPhone,
+      terms: structuredClone(d.terms),
     };
     haptic('success');
     if (d.id) {
@@ -5820,6 +6279,24 @@ const ACT = {
       await pop();
       toast('Квартира создана');
     }
+  },
+  'term-pct': (el) => {
+    topEntry().params.d.terms.cancelPct = Number(el.dataset.v);
+    haptic('select');
+    refresh();
+  },
+  'term-hours': (el) => {
+    const e = topEntry();
+    const T = e.params.d.terms;
+    T.freeHours = Math.min(168, Math.max(12, T.freeHours + Number(el.dataset.d)));
+    haptic('select');
+    refresh(e);
+    bump(e, 'hours');
+  },
+  'term-kind': (el) => {
+    topEntry().params.d.terms.landlord.kind = el.dataset.v;
+    haptic('select');
+    refresh();
   },
   'nb-step': (el) => {
     const e = topEntry();
@@ -5867,6 +6344,8 @@ const ACT = {
       transfers: [],
       notes: d.notes,
       total: null,
+      terms: structuredClone(unitById(d.unit).terms),
+      contract: { signed: false, at: null },
     });
     haptic('success');
     await pop();
@@ -5971,8 +6450,27 @@ const ON = {
     }
     p.d[el.dataset.f] = v;
   },
-  'unit-field': (el) => {
+  'unit-field': (el, e) => {
     topEntry().params.d[el.dataset.f] = el.value;
+    if (el.dataset.f === 'priceT' && e.type === 'change') refresh();
+  },
+  'term-check': (el) => {
+    setDeep(topEntry().params.d.terms, el.dataset.f, el.checked);
+    haptic('select');
+    refresh();
+  },
+  'term-money': (el) => {
+    const v = el.value.replace(/\D/g, '').slice(0, 9);
+    if (el.value !== v) el.value = v;
+    setDeep(topEntry().params.d.terms, el.dataset.f, v ? Number(v) * 100 : 0);
+  },
+  'term-field': (el) => {
+    let v = el.value;
+    if (el.dataset.f === 'landlord.id') {
+      v = v.replace(/\D/g, '').slice(0, 12);
+      if (el.value !== v) el.value = v;
+    }
+    setDeep(topEntry().params.d.terms, el.dataset.f, v);
   },
   'nb-field': (el, e) => {
     const entry = topEntry();
