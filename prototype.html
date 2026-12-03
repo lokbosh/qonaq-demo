@@ -1164,6 +1164,10 @@ p.muted {
 .link-btn.pressed {
   opacity: 0.5;
 }
+.link-btn:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
 
 /* Dock (bottom actions, thumb zone) */
 .dock {
@@ -3102,6 +3106,12 @@ const G = {
     cxAlways: 'При отмене удерживается {pct} % — {amount}.',
     cxHost: 'Если отменит хозяйка — она вернёт всю оплату.',
     cxPassed: 'Этот срок уже прошёл: сейчас при отмене удерживается {pct} % — {amount}.',
+    takeDoc: 'Сфотографировать документ',
+    cameraOnly: 'Из галереи загрузить нельзя. Если камеры нет — сохраните без фото и покажите документ владельцу при заезде.',
+    saveNoPhoto: 'Нет камеры? Сохранить без фото',
+    docNoPhoto: 'без фото',
+    docSavedNoPhoto: 'Сохранено без фото. Покажите документ владельцу при заезде.',
+    sampleOnly: 'Кнопка «Пример» есть только в прототипе.',
     rulesAnnex: 'Правила дома · приложение к договору',
     rule_quiet: 'Тишина с 23:00 до 8:00',
     rule_smoking: 'Не курить в квартире, на балконе и в подъезде',
@@ -3338,6 +3348,13 @@ const G = {
     cxAlways: 'Бас тартқанда {pct} % ұсталады — {amount}.',
     cxHost: 'Үй иесі бас тартса — бүкіл төлемді қайтарады.',
     cxPassed: 'Бұл мерзім өтіп кетті: қазір бас тартқанда {pct} % ұсталады — {amount}.',
+    // [ЧЕРНОВИК ПЕРЕВОДА]
+    takeDoc: 'Құжатты суретке түсіру',
+    cameraOnly: 'Галереядан жүктеуге болмайды. Камера болмаса — суретсіз сақтап, кіру кезінде құжатты иесіне көрсетіңіз.',
+    saveNoPhoto: 'Камера жоқ па? Суретсіз сақтау',
+    docNoPhoto: 'суретсіз',
+    docSavedNoPhoto: 'Суретсіз сақталды. Кіру кезінде құжатты иесіне көрсетіңіз.',
+    sampleOnly: '«Мысал» түймесі тек прототипте бар.',
     rulesAnnex: 'Үй ережелері · шарттың қосымшасы',
     rule_quiet: '23:00-ден 8:00-ге дейін тыныштық',
     rule_smoking: 'Пәтерде, балконда және подъезде темекі шекпеу',
@@ -3573,6 +3590,12 @@ const G = {
     cxAlways: 'If you cancel, {pct} % is kept — {amount}.',
     cxHost: 'If the host cancels, she returns the full payment.',
     cxPassed: 'That date has passed: if you cancel now, {pct} % is kept — {amount}.',
+    takeDoc: 'Photograph the document',
+    cameraOnly: 'Uploading from the gallery is not possible. If there is no camera, save without a photo and show the document to the owner on arrival.',
+    saveNoPhoto: 'No camera? Save without a photo',
+    docNoPhoto: 'no photo',
+    docSavedNoPhoto: 'Saved without a photo. Show the document to the owner on arrival.',
+    sampleOnly: 'The “Sample” button exists only in the prototype.',
     rulesAnnex: 'House rules · annex to the agreement',
     rule_quiet: 'Quiet hours 23:00 to 8:00',
     rule_smoking: 'No smoking in the flat, on the balcony or in the stairwell',
@@ -3913,7 +3936,7 @@ function freshOwner() {
   const bookings = [
     B('b1', 'u1', 'Дамир Касымов', '+7 701 000 00 31', 'ru', false, 0, 2, 1, 0, 1),
     B('b9', 'u1', 'Гульнара Ахметова', '+7 702 000 00 35', 'kk', false, -3, 0, 2, 0, 5, [
-      P('Гульнара Ахметова', { role: 'primary', doc: 'saved' }),
+      P('Гульнара Ахметова', { role: 'primary', doc: 'nophoto' }),
     ], { extraCitizens: 1 }),
     B('b2', 'u2', 'Анна Литвинова', '+7 702 000 00 52', 'ru', false, 1, 4, 2, 1, 3, [
       P('Анна Литвинова', { role: 'primary', doc: 'none' }),
@@ -4092,6 +4115,8 @@ function revalidate(entry = topEntry()) {
   const def = SCREENS[entry.name];
   const btn = entry.el.querySelector('[data-primary]');
   if (btn && def.valid) btn.disabled = !def.valid(entry.params, entry);
+  const btn2 = entry.el.querySelector('[data-secondary]');
+  if (btn2 && def.valid2) btn2.disabled = !def.valid2(entry.params, entry);
 }
 
 async function push(name, params = {}, opts = {}) {
@@ -4761,7 +4786,9 @@ SCREENS['g-docs'] = {
         const d = S.g.docs[p.id];
         const pill =
           d && d.saved
-            ? `<span class="pill ok">${esc(t('docDone'))}</span>`
+            ? d.photo
+              ? `<span class="pill ok">${esc(t('docDone'))}</span>`
+              : `<span class="pill info">${esc(t('docNoPhoto'))}</span>`
             : docRequired(p)
               ? `<span class="pill warn">${esc(t('docNeeded'))}</span>`
               : `<span class="pill plain">${esc(t('docOptional'))}</span>`;
@@ -4800,14 +4827,13 @@ SCREENS['g-doc'] = {
             ? `<img src="${esc(d.photo)}" alt=""><span class="pill ok cap-badge">${esc(t('photoReady'))}</span>`
             : `<div class="corners"><i></i><i></i><i></i><i></i></div><div class="cap-empty">${icon('camera')}<span>${esc(t('photoEmpty'))}</span></div>`
         }</div>
-        <div class="btn-row" style="grid-template-columns:1fr 1fr 1fr">
-          <label class="btn btn-secondary sm" for="cam-in">${icon('camera')}${esc(d.photo ? t('retake') : t('takePhoto'))}</label>
-          <label class="btn btn-secondary sm" for="gal-in">${icon('image')}${esc(t('fromGallery'))}</label>
-          <button class="btn btn-secondary sm" data-act="sample-doc">${icon('doc')}${esc(t('samplePhoto'))}</button>
+        <div class="btn-row" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
+          <label class="btn btn-tonal sm" for="cam-in">${icon('camera')}${esc(d.photo ? t('retake') : t('takeDoc'))}</label>
+          <button class="btn btn-secondary sm" data-act="sample-doc" title="${esc(t('sampleOnly'))}">${icon('doc')}${esc(t('samplePhoto'))}</button>
         </div>
         <input type="file" accept="image/*" capture="environment" id="cam-in" class="file-hidden" data-on="doc-photo">
-        <input type="file" accept="image/*" id="gal-in" class="file-hidden" data-on="doc-photo">
-        <p class="help">${esc(t('photoHint'))} ${esc(t('photoLocal'))}</p></div>
+        <p class="help">${esc(t('cameraOnly'))}</p>
+        <p class="help">${esc(t('photoHint'))} ${esc(t('photoLocal'))} ${esc(t('sampleOnly'))}</p></div>
       <label class="field"><span class="lbl">${esc(t('docNumber'))}</span><input class="input" id="d-number" data-on="doc-field" data-f="number" value="${esc(d.number)}" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
       ${
         d.type === 'idkz'
@@ -4817,11 +4843,17 @@ SCREENS['g-doc'] = {
       }
       <label class="field"><span class="lbl">${esc(t('expires'))}</span><input class="input" type="date" id="d-exp" data-on="doc-field" data-f="expires" value="${esc(d.expires)}" min="${D(0)}"></label>
     </div></div>
-    ${dock(`<button class="btn btn-primary" data-primary data-act="doc-save">${esc(t('saveDoc'))}</button>`)}`;
+    ${dock(
+      `<button class="btn btn-primary" data-primary data-act="doc-save">${esc(t('saveDoc'))}</button>${
+        d.photo ? '' : `<button class="link-btn" data-secondary data-act="doc-save-nophoto">${esc(t('saveNoPhoto'))}</button>`
+      }`,
+    )}`;
   },
-  valid: (p) =>
-    !!p.d.photo && p.d.number.trim().length >= 5 && !!p.d.expires && (p.d.type !== 'idkz' || !p.d.iin || /^\d{12}$/.test(p.d.iin)),
+  valid: (p) => !!p.d.photo && docFieldsOk(p.d),
+  valid2: (p) => docFieldsOk(p.d),
 };
+// Решение основателя 03.12.2026: фото документа — только камерой; без камеры — без фото, проверка при заезде.
+const docFieldsOk = (d) => d.number.trim().length >= 5 && !!d.expires && (d.type !== 'idkz' || !d.iin || /^\d{12}$/.test(d.iin));
 
 SCREENS['g-selfie'] = {
   render: () => {
@@ -5355,7 +5387,7 @@ function termsCard(d) {
   }).join('');
   const L = T.landlord;
   return `<h2 class="h2">Условия договора</h2>
-    <div class="note">${icon('doc')}<div class="nb"><p>Эти условия попадут в договор, который гость подтверждает кодом. При создании брони они копируются в бронь: если потом поменять их здесь, уже созданные брони не изменятся.</p><span class="tag-proj">Решение основателя 03.12.2026</span></div></div>
+    <div class="note">${icon('doc')}<div class="nb"><p>Эти условия попадут в договор, который гость подтверждает кодом. При создании брони они копируются в бронь: если потом поменять их здесь, уже созданные брони не изменятся.</p></div></div>
     <div class="card"><div class="field"><span class="lbl">Удержание при отмене<i>от 0 до 30 %</i></span>
       <div class="seg" role="group">${[0, 10, 20, 30].map((v) => `<button data-act="term-pct" data-v="${v}" aria-pressed="${T.cancelPct === v}">${v} %</button>`).join('')}</div>
       <p class="help">${
@@ -5544,9 +5576,12 @@ SCREENS['o-booking'] = {
                   : x.doc === 'none'
                     ? '<span class="pill plain">Без документа</span>'
                     : '<span class="pill plain">По желанию</span>';
+            const noPhoto = x.doc === 'nophoto';
             return `<div class="row"><span class="avatar">${esc(initials(x.name))}</span><span class="grow"><b>${esc(x.name)}</b><span class="small muted">${
               x.role === 'primary' ? 'Основной гость' : x.role === 'child' ? 'Ребёнок' : 'Попутчик'
-            } · ${esc(countryName(x.country, 'ru'))} · ${esc(CONSENT_KIND[x.consent] || '')}</span></span>${pill}</div>`;
+            } · ${esc(countryName(x.country, 'ru'))} · ${esc(CONSENT_KIND[x.consent] || '')}</span>${
+              noPhoto ? '<span class="small" style="color:var(--warn);font-weight:600">Без фото — проверьте документ при заезде</span>' : ''
+            }</span>${noPhoto ? '<span class="pill warn">Без фото</span>' : pill}</div>`;
           })
           .join('') +
         (b.extraCitizens
@@ -5979,7 +6014,7 @@ function syncGuestToOwner() {
       foreign: isForeignMe(),
       country: isForeignMe() ? S.g.otherCountry : 'KZ',
       consent: 'own_code',
-      doc: S.g.docs.me && S.g.docs.me.saved ? 'saved' : 'none',
+      doc: S.g.docs.me && S.g.docs.me.saved ? (S.g.docs.me.photo ? 'saved' : 'nophoto') : 'none',
     },
     ...S.g.foreigners.map((f) => ({
       name: f.name,
@@ -5987,7 +6022,7 @@ function syncGuestToOwner() {
       foreign: true,
       country: f.country,
       consent: 'shared_device',
-      doc: S.g.docs[f.id] && S.g.docs[f.id].saved ? 'saved' : 'needed',
+      doc: S.g.docs[f.id] && S.g.docs[f.id].saved ? (S.g.docs[f.id].photo ? 'saved' : 'nophoto') : 'needed',
     })),
   ];
   b.extraCitizens = Math.max(0, S.g.adults - 1 - S.g.foreigners.length);
@@ -6172,6 +6207,14 @@ const ACT = {
     if (!d.expires) d.expires = D(1500);
     haptic('success');
     refresh();
+  },
+  'doc-save-nophoto': async (el) => {
+    const p = topEntry().params;
+    if (!(await busy(el, t('saving'), 650))) return;
+    S.g.docs[p.id] = { ...p.d, photo: null, saved: true };
+    haptic('success');
+    await pop();
+    toast(t('docSavedNoPhoto'));
   },
   'doc-save': async (el) => {
     const p = topEntry().params;
